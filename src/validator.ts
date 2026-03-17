@@ -41,9 +41,38 @@ function validateDownloadUrl(url: string): string {
   throw new Error('Invalid downloadUrl')
 }
 
+function validateMinimumPriority(priority: string): string {
+  const validValues = ['High', 'Medium_High', 'Medium', 'Medium_Low', 'Low']
+  const validIntegers = ['1', '2', '3', '4', '5']
+
+  if (typeof priority !== 'string') {
+    throw new Error('Invalid minimumPriority: must be a string')
+  }
+
+  // Check if it's a valid named priority (case-insensitive)
+  if (
+    validValues.some(
+      v => v.toLowerCase() === priority.toLowerCase().replace(/-/g, '_')
+    )
+  ) {
+    // Normalize the format to use underscores
+    return priority.replace(/-/g, '_')
+  }
+
+  // Check if it's a valid integer 1-5
+  if (validIntegers.includes(priority)) {
+    return priority
+  }
+
+  throw new Error(
+    `Invalid minimumPriority: must be one of ${validValues.join(', ')} or an integer 1-5`
+  )
+}
+
 export {
   validateVersion,
   validateSourcePath,
   validateRulesets,
-  validateDownloadUrl
+  validateDownloadUrl,
+  validateMinimumPriority
 }

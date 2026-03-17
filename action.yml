@@ -90,9 +90,23 @@ inputs:
       executions on multiple os of this action.
     required: false
     default: 'true'
+  minimumPriority:
+    description: >-
+      Rule priority threshold; rules with lower priority than configured here
+      won't be used. Valid values (case-insensitive): High, Medium_High, Medium,
+      Medium_Low, Low. An integer between 1 (High) and 5 (Low) is also supported.
+      Default is Low (5), which means all rules will be executed.
+    required: false
+    default: 'Low'
 outputs:
   violations:
     description: Number of violations found
+  errors:
+    description: Number of violations with error level
+  warnings:
+    description: Number of violations with warning level
+  notes:
+    description: Number of violations with note level
 runs:
   using: node20
   main: dist/index.js

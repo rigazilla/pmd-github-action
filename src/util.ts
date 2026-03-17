@@ -87,7 +87,8 @@ async function executePmd(
   fileListOrSourcePath: string | string[],
   ruleset: string,
   reportFormat: string,
-  reportFile: string
+  reportFile: string,
+  minimumPriority?: string
 ): Promise<ExecOutput> {
   let pmdExecutable = '/bin/run.sh pmd'
   if (isPmd7Cli(pmdInfo.version)) {
@@ -118,18 +119,26 @@ async function executePmd(
     )
   }
 
+  const args = [
+    useNewArgsFormat(pmdInfo.version) ? '--no-cache' : '-no-cache',
+    ...sourceParameter,
+    '-f',
+    reportFormat,
+    '-R',
+    ruleset,
+    '-r',
+    reportFile
+  ]
+
+  // Add minimum priority parameter
+  args.push(
+    useNewArgsFormat(pmdInfo.version) ? '--minimum-priority' : '-minimumpriority',
+    minimumPriority || 'Low'
+  )
+
   const execOutput = await exec.getExecOutput(
     `${pmdInfo.path}${pmdExecutable}`,
-    [
-      useNewArgsFormat(pmdInfo.version) ? '--no-cache' : '-no-cache',
-      ...sourceParameter,
-      '-f',
-      reportFormat,
-      '-R',
-      ruleset,
-      '-r',
-      reportFile
-    ],
+    args,
     {
       ignoreReturnCode: true
     }

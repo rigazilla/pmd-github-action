@@ -49,6 +49,29 @@ steps:
   - name: Fail build if there are violations
     if: steps.pmd.outputs.violations != 0
     run: exit 1
+  # Alternative: fail only on errors (not warnings or notes)
+  # - name: Fail build if there are errors
+  #   if: steps.pmd.outputs.errors != 0
+  #   run: exit 1
+```
+
+Run PMD with only high-priority rules (priority 1-2, which map to "error" level in SARIF):
+
+```yaml
+steps:
+  - uses: actions/checkout@v4
+  - uses: actions/setup-java@v4
+    with:
+      distribution: 'temurin'
+      java-version: '11'
+  - uses: pmd/pmd-github-action@v2
+    id: pmd
+    with:
+      rulesets: 'rulesets/java/quickstart.xml'
+      minimumPriority: '2'  # Only run rules with priority ≤ 2 (or use 'Medium_High')
+  - name: Fail build if there are any violations
+    if: steps.pmd.outputs.violations != 0
+    run: exit 1
 ```
 
 Create Code scanning alerts by uploading a SARIF file to GitHub:
@@ -85,12 +108,16 @@ See also [Uploading a SARIF file to GitHub](https://docs.github.com/en/code-secu
 |`analyzeModifiedFilesOnly`|no|"true"|Instead of analyze all files under "sourcePath", only the files that have been touched in a pull request or push will be analyzed. This makes the analysis faster and helps especially bigger projects which gradually want to introduce PMD. This helps in enforcing that no new code violation is introduced.<br>Depending on the analyzed language, the results might be less accurate results. At the moment, this is not a problem, as PMD mostly analyzes each file individually, but that might change in the future.<br>If the change is very big, not all files might be analyzed. Currently the maximum number of modified files is 300.<br>Note: When using PMD as a code scanner in order to create "Code scanning alerts" on GitHub, all files should be analyzed in order to produce a complete picture of the project. Otherwise alerts might get closed too soon.|
 |`createGitHubAnnotations`|no|"true"|By default, all detected violations are added as annotations to the pull request. You can disable this by setting FALSE. This can be useful if you are using another tool for this purpose.|
 |`uploadSarifReport`|no|"true"|By default, the generated SARIF report will be uploaded as an artifact named "PMD Report". This can be disabled, e.g. if there are multiple executions on multiple os of this action.|
+|`minimumPriority`|no|"Low"|Rule priority threshold; rules with lower priority than configured here won't be used. Valid values (case-insensitive): `High`, `Medium_High`, `Medium`, `Medium_Low`, `Low`. An integer between 1 (High) and 5 (Low) is also supported. Default is `Low` (5), which means all rules will be executed. Note: Priority 1-2 rules generate errors in SARIF, priority 3-5 generate warnings.|
 
 ## Outputs
 
 |output      |description|
 |------------|-----------|
 |`violations`|Number of detected violations. Can be used to fail the build.|
+|`errors`    |Number of violations with error level.|
+|`warnings`  |Number of violations with warning level.|
+|`notes`     |Number of violations with note level.|
 
 ## Limitations
 

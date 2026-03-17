@@ -4,6 +4,13 @@ import * as fs from 'fs'
 import * as core from '@actions/core'
 import * as semver from 'semver'
 
+interface ViolationCounts {
+  violations: number
+  errors: number
+  warnings: number
+  notes: number
+}
+
 function countViolations(reportFile: string): number {
   let count = 0
 
@@ -13,6 +20,39 @@ function countViolations(reportFile: string): number {
   }
 
   return count
+}
+
+function countViolationsByLevel(reportFile: string): ViolationCounts {
+  const counts: ViolationCounts = {
+    violations: 0,
+    errors: 0,
+    warnings: 0,
+    notes: 0
+  }
+
+  const report = loadReport(reportFile)
+  if (!report || !report.runs[0].results) {
+    return counts
+  }
+
+  const results = report.runs[0].results
+  counts.violations = results.length
+
+  for (const result of results) {
+    const level = result.level
+    if (level === 'error') {
+      counts.errors++
+    } else if (level === 'warning') {
+      counts.warnings++
+    } else if (level === 'note') {
+      counts.notes++
+    } else {
+      // If no level is specified, count as warning by default
+      counts.warnings++
+    }
+  }
+
+  return counts
 }
 
 function loadReport(reportFile: string): Log | undefined {
@@ -107,4 +147,11 @@ function fixResults(reportFile: string): void {
   fs.writeFileSync(reportFile, JSON.stringify(report))
 }
 
-export { countViolations, loadReport, relativizeReport, fixResults }
+export {
+  countViolations,
+  countViolationsByLevel,
+  loadReport,
+  relativizeReport,
+  fixResults
+}
+export type { ViolationCounts }

@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "PMD",
+          "version": "7.0.0",
+          "informationUri": "https://docs.pmd-code.org/latest/",
+          "rules": [
+            {
+              "id": "ErrorRule1",
+              "shortDescription": {
+                "text": "Error rule 1"
+              },
+              "properties": {
+                "ruleset": "Test",
+                "priority": 1
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "ErrorRule2",
+              "shortDescription": {
+                "text": "Error rule 2"
+              },
+              "properties": {
+                "ruleset": "Test",
+                "priority": 2
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "WarningRule1",
+              "shortDescription": {
+                "text": "Warning rule 1"
+              },
+              "properties": {
+                "ruleset": "Test",
+                "priority": 3
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "NoteRule1",
+              "shortDescription": {
+                "text": "Note rule 1"
+              },
+              "properties": {
+                "ruleset": "Test",
+                "priority": 5
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "ErrorRule1",
+          "ruleIndex": 0,
+          "message": {
+            "text": "Error violation 1"
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file1.java"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "ErrorRule2",
+          "ruleIndex": 1,
+          "message": {
+            "text": "Error violation 2"
+          },
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file2.java"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "WarningRule1",
+          "ruleIndex": 2,
+          "message": {
+            "text": "Warning violation 1"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file3.java"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "WarningRule1",
+          "ruleIndex": 2,
+          "message": {
+            "text": "Warning violation 2"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file4.java"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "NoteRule1",
+          "ruleIndex": 3,
+          "message": {
+            "text": "Note violation 1"
+          },
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file5.java"
+                },
+                "region": {
+                  "startLine": 50
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolConfigurationNotifications": [],
+          "toolExecutionNotifications": []
+        }
+      ]
+    }
+  ]
+}

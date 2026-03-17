@@ -17,6 +17,9 @@ async function main(): Promise<void> {
   const sourcePath = validator.validateSourcePath(
     core.getInput('sourcePath', { required: false })
   )
+  const minimumPriority = validator.validateMinimumPriority(
+    core.getInput('minimumPriority', { required: false })
+  )
   try {
     pmdInfo = await util.downloadPmd(
       validator.validateVersion(core.getInput('version', { required: false })),
@@ -45,7 +48,8 @@ async function main(): Promise<void> {
       modifiedFiles || sourcePath,
       validator.validateRulesets(core.getInput('rulesets', { required: true })),
       reportFormat,
-      reportFile
+      reportFile,
+      minimumPriority
     )
 
     core.info(`PMD exited with ${execOutput.exitCode}`)
@@ -54,8 +58,14 @@ async function main(): Promise<void> {
     sarif.fixResults(reportFile)
 
     violations = sarif.countViolations(reportFile)
+    const violationCounts = sarif.countViolationsByLevel(reportFile)
     core.setOutput('violations', violations)
-    core.info(`PMD detected ${violations} violations.`)
+    core.setOutput('errors', violationCounts.errors)
+    core.setOutput('warnings', violationCounts.warnings)
+    core.setOutput('notes', violationCounts.notes)
+    core.info(
+      `PMD detected ${violations} violations: ${violationCounts.errors} errors, ${violationCounts.warnings} warnings, ${violationCounts.notes} notes.`
+    )
 
     if (
       core.getInput('createGitHubAnnotations', { required: false }) === 'true'

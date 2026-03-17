@@ -285,4 +285,34 @@ describe('pmd-github-action-sarif', function () {
 
     expect(reportAfter).toStrictEqual(reportBefore)
   })
+
+  it('can count violations by level', () => {
+    const counts = sarif.countViolationsByLevel(
+      path.join(__dirname, 'data', 'pmd-report-levels.sarif')
+    )
+    expect(counts.violations).toBe(5)
+    expect(counts.errors).toBe(2)
+    expect(counts.warnings).toBe(2)
+    expect(counts.notes).toBe(1)
+  })
+
+  it('can deal with empty report when counting by level', () => {
+    const counts = sarif.countViolationsByLevel(
+      path.join(__dirname, 'data', 'pmd-report-empty.sarif')
+    )
+    expect(counts.violations).toBe(0)
+    expect(counts.errors).toBe(0)
+    expect(counts.warnings).toBe(0)
+    expect(counts.notes).toBe(0)
+  })
+
+  it('can deal with no report when counting by level', () => {
+    const counts = sarif.countViolationsByLevel(
+      path.join(__dirname, 'data', 'pmd-report-not-existing.sarif')
+    )
+    expect(counts.violations).toBe(0)
+    expect(counts.errors).toBe(0)
+    expect(counts.warnings).toBe(0)
+    expect(counts.notes).toBe(0)
+  })
 })

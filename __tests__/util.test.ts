@@ -184,7 +184,7 @@ describe('pmd-github-action-util', function () {
     expect(report.runs[0].tool.driver.version).toBe('6.40.0')
     expect(execOutput.exitCode).toBe(0)
     expect(execOutput.stdout.trim()).toBe(
-      'Running PMD 6.40.0 with: pmd -no-cache -d . -f sarif -R ruleset.xml -r pmd-report.sarif'
+      'Running PMD 6.40.0 with: pmd -no-cache -d . -f sarif -R ruleset.xml -r pmd-report.sarif -minimumpriority Low'
     )
     await io.rmRF(reportFile)
   })
@@ -215,7 +215,7 @@ describe('pmd-github-action-util', function () {
     expect(report.runs[0].tool.driver.version).toBe('6.41.0')
     expect(execOutput.exitCode).toBe(0)
     expect(execOutput.stdout.trim()).toBe(
-      'Running PMD 6.41.0 with: pmd --no-cache -d . -f sarif -R ruleset.xml -r pmd-report.sarif'
+      'Running PMD 6.41.0 with: pmd --no-cache -d . -f sarif -R ruleset.xml -r pmd-report.sarif --minimum-priority Low'
     )
     await io.rmRF(reportFile)
   })
@@ -276,7 +276,9 @@ describe('pmd-github-action-util', function () {
         '-R',
         'ruleset.xml',
         '-r',
-        'pmd-report.sarif'
+        'pmd-report.sarif',
+        '-minimumpriority',
+        'Low'
       ],
       {
         ignoreReturnCode: true
@@ -422,7 +424,7 @@ describe('pmd-github-action-util', function () {
     expect(pmdFilelistContent).toBe('src/file1.txt,src/file2.txt')
     expect(execOutput.exitCode).toBe(0)
     expect(execOutput.stdout.trim()).toBe(
-      'Running PMD 6.40.0 with: pmd -no-cache -filelist pmd.filelist -f sarif -R ruleset.xml -r pmd-report.sarif'
+      'Running PMD 6.40.0 with: pmd -no-cache -filelist pmd.filelist -f sarif -R ruleset.xml -r pmd-report.sarif -minimumpriority Low'
     )
     await io.rmRF(pmdFilelist)
     await io.rmRF(path.join('.', 'pmd-report.sarif'))
@@ -454,7 +456,7 @@ describe('pmd-github-action-util', function () {
     expect(pmdFilelistContent).toBe('src/file1.txt,src/file2.txt')
     expect(execOutput.exitCode).toBe(0)
     expect(execOutput.stdout.trim()).toBe(
-      'Running PMD 6.41.0 with: pmd --no-cache --file-list pmd.filelist -f sarif -R ruleset.xml -r pmd-report.sarif'
+      'Running PMD 6.41.0 with: pmd --no-cache --file-list pmd.filelist -f sarif -R ruleset.xml -r pmd-report.sarif --minimum-priority Low'
     )
     await io.rmRF(pmdFilelist)
     await io.rmRF(path.join('.', 'pmd-report.sarif'))
@@ -655,7 +657,7 @@ describe('pmd-github-action-util', function () {
     expect(pmdFilelistContent).toBe('src/file1.txt,src/file2.txt')
     expect(execOutput.exitCode).toBe(0)
     expect(execOutput.stdout.trim()).toBe(
-      'Running PMD 7.0.0-rc1 with: check --no-progress --no-cache --file-list pmd.filelist -f sarif -R ruleset.xml -r pmd-report.sarif'
+      'Running PMD 7.0.0-rc1 with: check --no-progress --no-cache --file-list pmd.filelist -f sarif -R ruleset.xml -r pmd-report.sarif --minimum-priority Low'
     )
     await io.rmRF(pmdFilelist)
     await io.rmRF(path.join('.', 'pmd-report.sarif'))
@@ -699,7 +701,7 @@ describe('pmd-github-action-util', function () {
     expect(report.runs[0].tool.driver.version).toBe('7.0.0-SNAPSHOT')
     expect(execOutput.exitCode).toBe(0)
     expect(execOutput.stdout.trim()).toBe(
-      'Running PMD 7.0.0-SNAPSHOT with: check --no-progress --no-cache -d . -f sarif -R ruleset.xml -r pmd-report.sarif'
+      'Running PMD 7.0.0-SNAPSHOT with: check --no-progress --no-cache -d . -f sarif -R ruleset.xml -r pmd-report.sarif --minimum-priority Low'
     )
     await io.rmRF(reportFile)
   })
